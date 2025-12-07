@@ -1,0 +1,121 @@
+/* ================================
+   ✅ PREMIUM CONTACT PAGE STYLE
+================================ */
+
+.contact-page {
+  padding: 80px 16px 100px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.contact-page h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.contact-page .muted {
+  text-align: center;
+  margin-bottom: 50px;
+  color: var(--muted);
+}
+
+/* Layout Grid */
+.contact-form {
+  max-width: 520px;
+  margin: auto;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.12);
+  border: 1px solid rgba(15,23,36,.08);
+}
+
+/* Form */
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,36,.12);
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: 0.2s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,0,0,.08);
+}
+
+.contact-form .small {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.contact-form .btn-primary {
+  margin-top: 10px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+/* ================================
+   ✅ MOBILE FIRST OPTIMIZATION
+================================ */
+@media (max-width: 640px) {
+  .contact-form {
+    padding: 22px;
+  }
+}
+
+
+/* ================================
+   ✅ CONTACT MAP STYLE
+================================ */
+
+.contact-map {
+  margin-top: 80px;
+  text-align: center;
+}
+
+.map-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.map-subtitle {
+  margin-bottom: 24px;
+}
+
+.map-embed {
+  max-width: 1000px;
+  margin: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,.18);
+  border: 1px solid rgba(15,23,36,.1);
+}
+
+/* Mobile Map */
+@media (max-width: 640px) {
+  .map-embed iframe {
+    height: 320px;
+  }
+}

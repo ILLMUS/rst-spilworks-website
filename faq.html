@@ -1,0 +1,317 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terms — RST Spilworks</title>
+
+  <meta name="description" content="RST Spilworks — quality welding & home security: Burglar doors, Gates, Doors, Carports, Trailers. Built & tested in Siteki, Eswatini." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="RST Spilworks — Trusted Steel & Security" />
+  <meta property="og:description" content="Shop Burglar doors, Gates, Doors, Carports, and Trailers. Durable steel work, made locally." />
+  <meta property="og:image" content="assets/images/og-image-placeholder.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1f2933" />
+
+  <!-- TODO: add Google Fonts in production:
+       1) Add link: <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+       2) Update --font-sans variable in css/styles.css
+  -->
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/search.css">
+</head>
+<body class="site-root" aria-live="polite">
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h18M3 18h18" 
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Brand -->
+    <a class="brand" href="index.html" aria-label="RST Spilworks home">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="5" width="20" height="14" rx="3" stroke="var(--accent)" stroke-width="1.6"/>
+          <path d="M6 12h12" stroke="var(--accent)" stroke-width="1.6"/>
+          <path d="M9 5v-2h6v2" stroke="var(--accent)" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">RST Spilworks</span>
+        <small class="brand-tag">Welding • Home Security</small>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="main-nav" role="navigation" aria-label="Primary Navigation">
+      <ul>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Right-Side Actions -->
+    <div class="header-actions">
+      <!-- Desktop Search Trigger -->
+      <button id="desktop-search-button" class="icon-btn" aria-label="Search products">
+        <svg width="22" height="22" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <a href="faq.html" class="icon-btn" aria-label="FAQ">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.9.5-1.3 1-1.3 1.9v.3" 
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <a href="cart.html" class="icon-btn cart-link" aria-label="View cart">
+        <svg width="22" height="22" viewBox="0 0 24 24">
+          <path d="M6 6h14l-1.8 10H8z" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          <circle cx="10" cy="18.5" r="1.2" fill="currentColor"/>
+          <circle cx="16" cy="18.5" r="1.2" fill="currentColor"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Desktop Search Dropdown -->
+  <div id="desktop-search-dropdown" class="search-results"></div>
+
+  <!-- MOBILE SEARCH MODAL -->
+  <div id="mobile-search-modal" class="search-modal">
+    <div class="modal-header">
+      <input type="text" id="mobile-search-input" placeholder="Search products..." aria-label="Search products" />
+      <button id="close-modal">&times;</button>
+    </div>
+    <div id="mobile-search-results" class="search-results"></div>
+  </div>
+
+</header>
+
+<section class="faq-section container" id="faq">
+  <h1>Frequently Asked Questions</h1>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">What types of security gates and steel products do you provide?          <span class="faq-icon">+</span>
+</button>
+    <div class="faq-answer">
+      <p>We manufacture and install a large range of steel and security products tailored to homes and businesses, including:</p>
+      <ul>
+        <li>Reinforced burglar / security doors</li>
+        <li>Swing gates (manual or motorised)</li>
+        <li>Sliding gates for driveways</li>
+        <li>Steel carports and canopies (single or multi‑car)</li>
+        <li>Automated gate systems (electric motors, remote controls)</li>
+        <li>Steel fencing, frames, and custom metalwork per specification</li>
+      </ul>
+      <p>Whether you need basic physical security, weather‑resistant outdoor structures, or fully automated gate installations — we have you covered.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">How do I choose the right gate or security door for my property?          <span class="faq-icon">+</span>
+</button>
+    <div class="faq-answer">
+      <p>Choosing the right gate or security door depends on several factors:</p>
+      <ul>
+        <li><strong>Purpose</strong>: Are you prioritizing security, privacy, vehicle access, or aesthetic appeal?</li>
+        <li><strong>Space and layout</strong>: For limited driveway or walkway space, sliding gates may be better than swing gates. For narrow entrances, a hinged door or slim sliding gate may be more appropriate. :contentReference[oaicite:1]{index=1}</li>
+        <li><strong>Material & build quality</strong>: Choose heavy-duty steel (or treated surface) for strength and durability; avoid thin bars or decorative gates that compromise security. :contentReference[oaicite:2]{index=2}</li>
+        <li><strong>Locking mechanism & installation quality</strong>: A robust, tamper‑resistant lock and proper installation/welding are essential — a weak lock or bad installation defeats even strong steel gates. :contentReference[oaicite:3]{index=3}</li>
+        <li><strong>Environmental exposure</strong>: For outdoor installations, ensure galvanizing or quality powder‑coating to resist rust — especially in regions with rain, humidity or sun exposure. :contentReference[oaicite:4]{index=4}</li>
+      </ul>
+      <p>We always recommend contacting us so we can assess your site and advise the best gate/door type for your needs.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">Do you offer custom sizes and finishes for gates and carports?          <span class="faq-icon">+</span>
+</button>
+    <div class="faq-answer">
+      <p>Yes — we understand that every property is different. We offer fully customisable solutions including:</p>
+      <ul>
+        <li>Custom dimensions (width, height, clearance) for gates, doors, and carports.</li>
+        <li>Choice of steel thickness, frame type, and reinforcement level.</li>
+        <li>Various finishes — powder‑coating, galvanization, painting — to suit local climate and design preferences.</li>
+        <li>Optional automation (motorised swing/sliding), remote controls, and access‑control upgrades.</li>
+      </ul>
+      <p>Contact us with your requirements and we’ll provide a quote tailored to your property.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">How long does installation take, and what about maintenance?          <span class="faq-icon">+</span>
+</button>
+    <div class="faq-answer">
+      <p>Typical turnaround depends on the product and site conditions — but generally:</p>
+      <ul>
+        <li>Standard security doors or smaller gates: <strong>1–2 weeks</strong> from order to installation.</li>
+        <li>Large gates, automated gates, or carports: <strong>2–4 weeks</strong>, depending on customisation and site prep.</li>
+      </ul>
+      <p>Maintenance depends on product type — for outdoor steel structures we recommend:</p>
+      <ul>
+        <li>Regular visual inspection of welding, hinges, lock‑mechanisms and tracks</li>
+        <li>Repainting or touch‑up every 4–6 years if used in harsh weather environments</li>
+        <li>Lubricating locks, hinges, rollers (for sliding gates) annually</li>
+        <li>Checking automation components (motors, electrical, mounting) every 1–2 years if installed</li>
+      </ul>
+      <p>Proper maintenance significantly extends the lifespan of your gates, doors, or carports.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">Are automatic (motorised) gates safer than manual ones?          <span class="faq-icon">+</span>
+</button>
+    <div class="faq-answer">
+      <p>Automatic gates offer clear advantages, but safety depends heavily on build quality and installation. Here’s what to know:</p>
+      <ul>
+        <li><strong>Pros:</strong> Convenience, controlled access (remote/fob), reduces risk of gate being forced while open manually. :contentReference[oaicite:5]{index=5}</li>
+        <li><strong>Cons / Considerations:</strong> In power outages, you need manual override; the motor and moving parts must be correctly installed and maintained.</li>
+        <li><strong>Important:</strong> Ensure the gate frame, track or hinges are heavy-duty and welded properly — automation doesn’t compensate for structural weakness. :contentReference[oaicite:6]{index=6}</li>
+      </ul>
+      <p>We offer both manual and motorised gates — and always discuss the pros/cons with clients so you choose what suits you best.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">What should I avoid when selecting security gates or doors?          <span class="faq-icon">+</span>
+</button>
+    <div class="faq-answer">
+      <p>Common mistakes/property‑owner pitfalls include:</p>
+      <ul>
+        <li>Prioritising looks over strength — thin bars or wide gaps reduce security. :contentReference[oaicite:7]{index=7}</li>
+        <li>Ignoring the locking mechanism — cheap locks are often the weakest link. :contentReference[oaicite:8]{index=8}</li>
+        <li>Accepting poor quality welding or installation — even a strong gate fails if poorly installed. :contentReference[oaicite:9]{index=9}</li>
+        <li>Overlooking weather and maintenance — unprotected steel or poor finishing leads to rust and weakened security. :contentReference[oaicite:10]{index=10}</li>
+      </ul>
+      <p>At RST Spilworks we ensure all gates/doors are built to high standards and recommend proper maintenance schedules.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">Can you integrate gates with automation or access control (remote, keypad, sensor)?          <span class="faq-icon">+</span>
+</button>
+    <div class="faq-answer">
+      <p>Yes — we provide optional upgrades for most gate installations, including:</p>
+      <ul>
+        <li>Electric motors for sliding or swing gates</li>
+        <li>Remote‑control opening/closing</li>
+        <li>Manual‑override for power failures</li>
+        <li>Optional add‑ons: keypad entry, intercoms, sensor or alarm integration (depending on project scale)</li>
+      </ul>
+      <p>We recommend discussing your use case with us (e.g. residential vs commercial, frequency of use, vehicle type) so we can suggest the most reliable setup.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">Are your gates and doors suitable for harsh environments (rain, humidity, coastal, etc)?          <span class="faq-icon">+</span>
+</button>
+    <div class="faq-answer">
+      <p>Yes. We take environmental exposure seriously. Our gates and structures can be finished with galvanizing or powder‑coat paint to resist rust, corrosion and weather damage. We also advise regular maintenance (painting, lubrication) for long-term durability. :contentReference[oaicite:11]{index=11}</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">What warranty or after‑sales support do you offer?</button>
+    <div class="faq-answer">
+      <p>For all installations we provide:</p>
+      <ul>
+        <li>Quality assurance on steel fabrication and welding workmanship</li>
+        <li>Check‑up & maintenance guidance after installation</li>
+        <li>Support for lock adjustments, gate alignment, and structural inspections within the warranty period (depending on contract)</li>
+      </ul>
+      <p>Please contact us directly to get full warranty and service details — they vary depending on the product type and scope of work.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">How can I get a quote or site assessment?          <span class="faq-icon">+</span>
+</button>
+    <div class="faq-answer">
+      <p>You can contact us via phone, email or by visiting our office. We usually request:</p>
+      <ul>
+        <li>Site address / location</li>
+        <li>Measurement or desired gate/door/carport size (width, height, driveway span)</li>
+        <li>Purpose (security, driveway, carport, automation)</li>
+        <li>Any other special requirements (paint finish, automation, access control, etc.)</li>
+      </ul>
+      <p>Based on that we schedule a site visit (if needed), then provide you with a detailed quote, timeline and project plan.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- components/_footer.html -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    
+    <div class="footer-grid">
+
+      <div>
+        <h3>RST Spilworks</h3>
+        <p>Steel. Security. Strength.</p>
+        <p class="mt-md">
+          We craft industrial-grade security solutions for homes and businesses.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="about.html">Our Mission</a></li>
+          <li><a href="contact.html">Get a Quote</a></li>
+          <li><a href="#">Admin Login (Future)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Support</h3>
+        <ul>
+          <li><a href="terms.html">Shipping & Returns</a></li>
+          <li><a href="terms.html">Privacy Policy</a></li>
+          <li><a href="contact.html">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact Us</h3>
+        <p>Phone: +268 7642 7025</p>
+        <p>Email: rstspilworks@gmail.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2025 RST Spilworks. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+<div id="nav-overlay" class="nav-overlay"></div>
+
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script src="js/nav-toggle.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/search-mobile.js"></script>
+  <script src="js/faq-toggle.js"></script>
+</body>
+</html>

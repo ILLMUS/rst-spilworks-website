@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop — RST Spilworks</title>
+
+  <meta name="description" content="RST Spilworks — quality welding & home security: Burglar doors, Gates, Doors, Carports, Trailers. Built & tested in Siteki, Eswatini." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="RST Spilworks — Trusted Steel & Security" />
+  <meta property="og:description" content="Shop Burglar doors, Gates, Doors, Carports, and Trailers. Durable steel work, made locally." />
+  <meta property="og:image" content="assets/images/og-image-placeholder.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1f2933" />
+
+  <!-- TODO: add Google Fonts in production:
+       1) Add link: <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+       2) Update --font-sans variable in css/styles.css
+  -->
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/search.css">
+</head>
+<body class="site-root" aria-live="polite">
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h18M3 18h18" 
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Brand -->
+    <a class="brand" href="index.html" aria-label="RST Spilworks home">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="5" width="20" height="14" rx="3" stroke="var(--accent)" stroke-width="1.6"/>
+          <path d="M6 12h12" stroke="var(--accent)" stroke-width="1.6"/>
+          <path d="M9 5v-2h6v2" stroke="var(--accent)" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">RST Spilworks</span>
+        <small class="brand-tag">Welding • Home Security</small>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="main-nav" role="navigation" aria-label="Primary Navigation">
+      <ul>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Right-Side Actions -->
+    <div class="header-actions">
+      <!-- Desktop Search Trigger -->
+      <button id="desktop-search-button" class="icon-btn" aria-label="Search products">
+        <svg width="22" height="22" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <a href="faq.html" class="icon-btn" aria-label="FAQ">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.9.5-1.3 1-1.3 1.9v.3" 
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <a href="cart.html" class="icon-btn cart-link" aria-label="View cart">
+        <svg width="22" height="22" viewBox="0 0 24 24">
+          <path d="M6 6h14l-1.8 10H8z" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          <circle cx="10" cy="18.5" r="1.2" fill="currentColor"/>
+          <circle cx="16" cy="18.5" r="1.2" fill="currentColor"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Desktop Search Dropdown -->
+  <div id="desktop-search-dropdown" class="search-results"></div>
+
+  <!-- MOBILE SEARCH MODAL -->
+  <div id="mobile-search-modal" class="search-modal">
+    <div class="modal-header">
+      <input type="text" id="mobile-search-input" placeholder="Search products..." aria-label="Search products" />
+      <button id="close-modal">&times;</button>
+    </div>
+    <div id="mobile-search-results" class="search-results"></div>
+  </div>
+
+</header>
+  <main class="container main-grid" id="main">
+    <aside class="filters" aria-labelledby="filters-title">
+      <h2 id="filters-title">Filters</h2>
+      <!-- Filter UI placeholders (visual only) -->
+      <div class="filter-block">
+        <label for="category" class="label">Category</label>
+        <select id="category" name="category" aria-label="Filter by category">
+          <option value="">All</option>
+          <option value="burglar-doors">Burglar doors</option>
+          <option value="gates">Gates</option>
+          <option value="doors">Doors</option>
+          <option value="carports">Carports</option>
+          <option value="trailers">Trailers</option>
+        </select>
+        <p class="muted small">Note: Filters are UI-only in prototype. TODO: wire search & filtering in JS.</p>
+      </div>
+
+      <div class="filter-block">
+        <label for="price" class="label">Price (visual)</label>
+        <input type="range" id="price" name="price" min="0" max="20000" aria-label="Price filter" />
+      </div>
+
+      <div class="filter-block">
+        <label class="label">Sort</label>
+        <div class="sort-ui">
+          <select aria-label="Sort products">
+            <option>Featured</option>
+            <option>Price: Low → High</option>
+            <option>Price: High → Low</option>
+            <option>Newest</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <section class="product-list" aria-labelledby="shop-title">
+      <div class="section-heading">
+        <h1 id="shop-title">Products</h1>
+        <p class="muted">Showing sample catalog — 5 categories each with 3 example products.</p>
+      </div>
+
+      <!-- Anchors for categories -->
+      <nav class="category-nav" aria-label="Product categories">
+        <a href="#burglar-doors">Burglar doors</a>
+        <a href="#gates">Gates</a>
+        <a href="#doors">Doors</a>
+        <a href="#carports">Carports</a>
+        <a href="#trailers">Trailers</a>
+      </nav>
+
+      <!-- CATEGORY: Burglar doors -->
+      <section id="burglar-doors" class="category-section">
+        <h2>Burglar doors</h2>
+        <div class="grid grid-1-sm grid-3-md product-grid">
+          <!-- 3 products -->
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/stnd-burglar.jpg" alt="steel-door-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=bd-a">BD-A: Reinforced Door</a></h3>
+              <p class="product-desc">Solid plate door, triple-lock prep.</p>
+              <ul class="spec-list"><li>900x2100 mm</li><li>3mm plate</li><li>Powder coat</li></ul>
+              <div class="product-meta">
+                <strong class="price">E3,500</strong>
+                <a class="btn btn-outline" href="product.html?product=bd-a">View</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/rain-proof.jpg" alt="steel-door-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=bd-b">BD-B: Slimline Security</a></h3>
+              <p class="product-desc">Slim frame for retrofits.</p>
+              <ul class="spec-list"><li>860x2000 mm</li><li>2.5mm plate</li><li>Anti-theft latch</li></ul>
+              <div class="product-meta">
+                <strong class="price">E2,900</strong>
+                <a class="btn btn-outline" href="product.html?product=bd-b">View</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/burglar.jpg" alt="steel-door-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=bd-c">BD-C: Premium Insulated</a></h3>
+              <p class="product-desc">Insulated core, noise reduction.</p>
+              <ul class="spec-list"><li>Thermal core</li><li>Weather seals</li><li>3-year warranty</li></ul>
+              <div class="product-meta">
+                <strong class="price">E4,200</strong>
+                <a class="btn btn-outline" href="product.html?product=bd-c">View</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CATEGORY: Gates -->
+      <section id="gates" class="category-section">
+        <h2>Gates</h2>
+        <div class="grid grid-1-sm grid-3-md product-grid">
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/gate.jpg" alt="gate-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=g-x">GX: Sliding Gate (Manual)</a></h3>
+              <p class="product-desc">Smooth track, reinforced rollers.</p>
+              <ul class="spec-list"><li>Up to 5m span</li><li>Black finish</li></ul>
+              <div class="product-meta">
+                <strong class="price">E6,000</strong>
+                <a class="btn btn-outline" href="product.html?product=g-x">View</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/goat.jpg" alt="gate-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=g-y">GY: Slide Gate 6M</a></h3>
+              <p class="product-desc">Prepped for motorization.</p>
+              <ul class="spec-list"><li>Double-leaf</li><li>Hinge reinforcements</li></ul>
+              <div class="product-meta"><strong class="price">E5,200</strong><a class="btn btn-outline" href="product.html?product=g-y">View</a></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/Burglar Door.jpg" alt="gate-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=g-z">GZ: Pedestrian Gate</a></h3>
+              <p class="product-desc">Compact, secure latch system.</p>
+              <ul class="spec-list"><li>900 mm wide</li><li>Locking strike</li></ul>
+              <div class="product-meta"><strong class="price">E1,800</strong><a class="btn btn-outline" href="product.html?product=g-z">View</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CATEGORY: Doors -->
+      <section id="doors" class="category-section">
+        <h2>Doors</h2>
+        <div class="grid grid-1-sm grid-3-md product-grid">
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/door.jpg" alt="steel-door-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=d-1">D1: Exterior Steel Door</a></h3>
+              <p class="product-desc">Solid sheet door for homes & shops.</p>
+              <ul class="spec-list"><li>1800x2100 mm</li><li>Powder coat</li></ul>
+              <div class="product-meta"><strong class="price">E2,700</strong><a class="btn btn-outline" href="product.html?product=d-1">View</a></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/steel-door.jpg" alt="steel-door-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=d-2">D2: Interior Steel Door</a></h3>
+              <p class="product-desc">Slim profile for rooms & service areas.</p>
+              <ul class="spec-list"><li>700x2000 mm</li><li>Lightweight</li></ul>
+              <div class="product-meta"><strong class="price">E1,100</strong><a class="btn btn-outline" href="product.html?product=d-2">View</a></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/premium.jpg" alt="steel-door-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=d-3">D3: Premium-rated Door (Sample)</a></h3>
+              <p class="product-desc">Fire-rated core for commercial use (spec sample).</p>
+              <ul class="spec-list"><li>Class: sample</li><li>Core: insulated</li></ul>
+              <div class="product-meta"><strong class="price">E6,500</strong><a class="btn btn-outline" href="product.html?product=d-3">View</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CATEGORY: Carports --
+      <section id="carports" class="category-section">
+        <h2>Carports</h2>
+        <div class="grid grid-1-sm grid-3-md product-grid">
+          <article class="product-card">
+            <div class="product-media">Image</div>
+            <div class="product-body">
+              <h3><a href="product.html?product=c-2car">Carport: 2-car</a></h3>
+              <p class="product-desc">Modular, quick-install frame.</p>
+              <ul class="spec-list"><li>2-car coverage</li><li>Roof sheets included</li></ul>
+              <div class="product-meta"><strong class="price">E8,900</strong><a class="btn btn-outline" href="product.html?product=c-2car">View</a></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">Image</div>
+            <div class="product-body">
+              <h3><a href="product.html?product=c-1car">Carport: Single</a></h3>
+              <p class="product-desc">Compact single-car solution.</p>
+              <ul class="spec-list"><li>1-car</li><li>Bolted installation</li></ul>
+              <div class="product-meta"><strong class="price">E5,500</strong><a class="btn btn-outline" href="product.html?product=c-1car">View</a></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">Image</div>
+            <div class="product-body">
+              <h3><a href="product.html?product=c-custom">Carport: Custom</a></h3>
+              <p class="product-desc">Custom sizes & finishes.</p>
+              <ul class="spec-list"><li>Made to order</li><li>On-site quote</li></ul>
+              <div class="product-meta"><strong class="price">Quote</strong><a class="btn btn-outline" href="contact.html">Request Quote</a></div>
+            </div>
+          </article>
+        </div>
+      </section>-->
+
+      <!-- CATEGORY: Trailers -->
+      <section id="trailers" class="category-section">
+        <h2>Trailers</h2>
+        <div class="grid grid-1-sm grid-3-md product-grid">
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/trailer-right-rare-front.webp" alt="trailer-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=t-utility">Utility Trailer — 6x4</a></h3>
+              <p class="product-desc">Heavy-duty hauling trailer.</p>
+              <ul class="spec-list"><li>6x4 deck</li><li>High-strength frame</li></ul>
+              <div class="product-meta"><strong class="price">E12,500</strong><a class="btn btn-outline" href="product.html?product=t-utility">View</a></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/trailer-medium.jpg" alt="trailer-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=t-enclosed">Enclosed Trailer</a></h3>
+              <p class="product-desc">Secure enclosed load, lockable.</p>
+              <ul class="spec-list"><li>Lockable</li><li>Weatherproof</li></ul>
+              <div class="product-meta"><strong class="price">E20,000</strong><a class="btn btn-outline" href="product.html?product=t-enclosed">View</a></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media"><img src="assets/img/trailer-large.jpg" alt="trailer-image"></div>
+            <div class="product-body">
+              <h3><a href="product.html?product=t-flatbed">Flatbed Trailer</a></h3>
+              <p class="product-desc">Customizable flatbed for heavy loads.</p>
+              <ul class="spec-list"><li>Heavy frame</li><li>Optional ramps</li></ul>
+              <div class="product-meta"><strong class="price">E14,800</strong><a class="btn btn-outline" href="product.html?product=t-flatbed">View</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+<!-- components/_footer.html -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    
+    <div class="footer-grid">
+
+      <div>
+        <h3>RST Spilworks</h3>
+        <p>Steel. Security. Strength.</p>
+        <p class="mt-md">
+          We craft industrial-grade security solutions for homes and businesses.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="about.html">Our Mission</a></li>
+          <li><a href="contact.html">Get a Quote</a></li>
+          <li><a href="#">Admin Login (Future)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Support</h3>
+        <ul>
+          <li><a href="terms.html">Shipping & Returns</a></li>
+          <li><a href="terms.html">Privacy Policy</a></li>
+          <li><a href="contact.html">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact Us</h3>
+        <p>Phone: +268 7642 7025</p>
+        <p>Email: rstspilworks@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2025 RST Spilworks. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+<div id="nav-overlay" class="nav-overlay"></div>
+
+  <script>
+    document.getElementById('year-foot').textContent = new Date().getFullYear();
+  </script>
+    <script src="js/nav-toggle.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/search-mobile.js"></script>
+  <script src="js/faq-toggle.js"></script>
+
+</body>
+</html>

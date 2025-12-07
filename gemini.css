@@ -1,0 +1,394 @@
+/* ========================================= */
+/* 1. CSS VARIABLES & THEME SETUP */
+/* ========================================= */
+
+:root {
+    /* Brand Colors */
+    --color-steel: #36454F; /* Charcoal Grey (Primary) */
+    --color-security: #0A0A0A; /* Deep Black (Text/Dark Background) */
+    --color-strength: #B8860B; /* Dark Gold/Cobalt Accent */
+    --color-light-bg: #F9FAFB; /* Light Gray Background */
+    --color-white: #FFFFFF;
+    --color-text-default: var(--color-security);
+
+    /* Typography */
+    /* TODO: Replace with Google Font link in HTML Head, e.g., font-family: 'Inter', system-ui, sans-serif; */
+    --font-primary: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-heading: 'Georgia', serif; 
+    --font-size-base: 1.125rem; /* 18px base for good readability */
+    --line-height-base: 1.6;
+
+    /* Layout & Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2.5rem;
+    --border-radius: 8px;
+    --shadow-default: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.2);
+
+    /* Utility */
+    --transition-speed: 0.3s;
+}
+
+/* Dark/Dim Theme Toggle - JS needed to apply this class to <body> */
+.theme-dark {
+    --color-steel: #25282B;
+    --color-security: #F0F0F0; /* Light text */
+    --color-strength: #DAA520; /* Bright gold accent */
+    --color-light-bg: #1A1A1A; /* Dark background */
+    --color-white: #252525; /* Dark Card background */
+    --color-text-default: var(--color-security);
+    --shadow-default: 0 4px 8px rgba(255, 255, 255, 0.05);
+}
+
+
+/* ========================================= */
+/* 2. BASE & TYPOGRAPHY */
+/* ========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--color-text-default);
+    background-color: var(--color-light-bg);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-strength);
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; color: var(--color-steel); }
+h3 { font-size: 1.5rem; }
+
+a {
+    color: var(--color-strength);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--color-steel);
+}
+
+/* ========================================= */
+/* 3. LAYOUT & CONTAINERS */
+/* ========================================= */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-md) 0;
+}
+
+.grid {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+/* Mobile-first: single column */
+.grid-products {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Tablet breakpoint */
+@media (min-width: 640px) {
+    .grid-products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop breakpoint */
+@media (min-width: 1024px) {
+    .grid-products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ========================================= */
+/* 4. COMPONENTS */
+/* ========================================= */
+
+/* --- Header & Navigation --- */
+.header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-default);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-steel);
+}
+
+.logo-link span {
+    color: var(--color-strength);
+}
+
+.nav-links {
+    display: none; /* Hidden on mobile */
+}
+
+.nav-links ul {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.nav-icon-group {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    fill: var(--color-steel);
+    cursor: pointer;
+}
+
+/* Hamburger menu visible on mobile */
+.menu-toggle {
+    display: block; 
+}
+
+@media (min-width: 1024px) {
+    .nav-links {
+        display: block; /* Visible on desktop */
+    }
+    .menu-toggle {
+        display: none;
+    }
+}
+
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.btn-primary {
+    background-color: var(--color-strength);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: #DAA520; /* Slightly lighter Gold */
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid var(--color-steel);
+    color: var(--color-steel);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-steel);
+    color: var(--color-white);
+}
+
+
+/* --- Product Card (Amazon-like) --- */
+.product-card {
+    background-color: var(--color-white);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-default);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow var(--transition-speed);
+}
+
+.product-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.product-card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.product-card-body {
+    padding: var(--spacing-md);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-steel);
+    margin-bottom: var(--spacing-xs);
+}
+
+.product-card-price {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-strength);
+    margin-top: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+}
+
+.product-card-specs {
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--color-steel);
+    margin-bottom: var(--spacing-md);
+}
+
+.product-card-specs li::before {
+    content: "•";
+    color: var(--color-strength);
+    font-weight: bold;
+    display: inline-block; 
+    width: 1em;
+    margin-left: -1em;
+}
+
+.product-card-footer {
+    margin-top: auto;
+}
+
+
+/* --- Hero Section --- */
+.hero {
+    background-color: var(--color-steel);
+    color: var(--color-white);
+    padding: 4rem 0; /* Mobile spacing */
+    text-align: center;
+}
+
+@media (min-width: 640px) {
+    .hero {
+        padding: 6rem 0; /* Tablet spacing */
+    }
+}
+
+.hero h1 {
+    color: var(--color-strength);
+    font-size: 2.8rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-md);
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--color-security);
+    color: #CCCCCC;
+    padding: var(--spacing-lg) 0;
+    font-size: 0.9rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+@media (min-width: 640px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.footer h3 {
+    color: var(--color-strength);
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer a {
+    color: #CCCCCC;
+}
+
+/* ========================================= */
+/* 5. UTILITIES */
+/* ========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.text-center { text-align: center; }
+.mt-lg { margin-top: var(--spacing-lg); }
+.p-lg { padding: var(--spacing-lg); }
+.hidden-mobile { display: none; }
+.flex-group { display: flex; gap: var(--spacing-sm); align-items: center; }
+
+@media (min-width: 640px) {
+    .hidden-mobile { display: initial; }
+}
+
+/* --- Accessibility (Screen Reader Only) --- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

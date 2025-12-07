@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Burglar Door",
+    "category": "Doors",
+    "keywords": ["security door", "burglar", "steel"]
+  },
+  {
+    "id": 2,
+    "name": "Steel Gate",
+    "category": "Gates",
+    "keywords": ["gate", "metal gate", "security gate"]
+  },
+  {
+    "id": 3,
+    "name": "Carport",
+    "category": "Carports",
+    "keywords": ["carport", "shade", "vehicle"]
+  }
+]
